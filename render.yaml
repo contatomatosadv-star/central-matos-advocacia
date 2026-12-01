@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: central-matos-advocacia
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci
+    startCommand: npm start
+    disk:
+      name: dados
+      mountPath: /dados
+      sizeGB: 10
+    envVars:
+      - key: DATA_DIR
+        value: /dados
+      - key: HTTPS
+        value: "1"
+      - key: AMBIENTE
+        value: producao
+      - key: ADMIN_NOME
+        value: Júlio Matos
+      - key: ADMIN_LOGIN
+        value: julio
+      - key: ADMIN_SENHA
+        generateValue: true
+      - key: GOOGLE_DRIVE_PASTA_RAIZ_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATAJUD_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false

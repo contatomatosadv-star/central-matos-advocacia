@@ -1,0 +1,21 @@
+{
+  "name": "matos-gestao-juridica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Central operacional da Matos Advocacia: clientes, fluxo de 8 etapas, tribunais e integrações",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "testes": "node tests/fluxo.test.js",
+    "dados-de-teste": "node tests/dados-ficticios.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
